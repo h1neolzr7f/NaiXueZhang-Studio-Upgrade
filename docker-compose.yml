@@ -1,0 +1,22 @@
+services:
+  naixuezhang-studio:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    environment:
+      GALLERY_HOST: "0.0.0.0"
+      GALLERY_PORT: "8797"
+    ports:
+      - "127.0.0.1:8797:8797"
+    volumes:
+      - studio-data:/app/data
+      - studio-logs:/app/logs
+    healthcheck:
+      test: ["CMD", "python3", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8797/api/config', timeout=2)"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+
+volumes:
+  studio-data:
+  studio-logs:
